@@ -1,0 +1,99 @@
+﻿@model SistemaChamadoIA.Models.Entities.Usuario
+
+@{
+    ViewData["Title"] = "Novo Usuário";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-0">
+                        <i class="bi bi-person-plus-fill me-2"></i> Novo Usuário
+                    </h4>
+                    <small class="text-muted">Cadastro de usuário para acesso ao sistema de chamados</small>
+                </div>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Voltar
+                </a>
+            </div>
+
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="Nome" class="form-label"></label>
+                                <input asp-for="Nome" class="form-control" />
+                                <span asp-validation-for="Nome" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="SenhaHash" class="form-label">Senha</label>
+                                <input asp-for="SenhaHash" class="form-control" type="password" />
+                                <span asp-validation-for="SenhaHash" class="text-danger"></span>
+                                <div class="form-text">
+                                    Em produção, a senha deve ser armazenada com hash (ex.: Identity).
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Perfil</label>
+                                <select asp-for="Perfil" class="form-select" asp-items="ViewBag.Perfis">
+                                    <option value="">Selecione...</option>
+                                </select>
+                                <span asp-validation-for="Perfil" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Departamento</label>
+                                <select asp-for="DepartamentoId" class="form-select" asp-items="ViewBag.Departamentos">
+                                    <option value="">Selecione...</option>
+                                </select>
+                                <span asp-validation-for="DepartamentoId" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input asp-for="Ativo" class="form-check-input" />
+                        <label asp-for="Ativo" class="form-check-label"></label>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i> Salvar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

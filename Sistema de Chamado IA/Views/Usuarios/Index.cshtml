@@ -1,0 +1,137 @@
+﻿@model IEnumerable<SistemaChamadoIA.Models.Entities.Chamado>
+@using SistemaChamadoIA.Models.Enums
+
+@{
+    ViewData["Title"] = "Chamados";
+}
+
+<div class="container-fluid py-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-0 py-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="bi bi-ticket-detailed fs-4"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Chamados</h4>
+                        <p class="text-muted mb-0">Gerencie os chamados cadastrados no sistema</p>
+                    </div>
+                </div>
+
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-1"></i> Novo Chamado
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <input type="text"
+                           id="filtroChamados"
+                           class="form-control"
+                           placeholder="Filtrar por título, solicitante ou departamento..."
+                           onkeyup="filtrarChamados()" />
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="tabelaChamados">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Título</th>
+                            <th>Departamento</th>
+                            <th>Solicitante</th>
+                            <th>Prioridade</th>
+                            <th>Status</th>
+                            <th>Criado em</th>
+                            <th class="text-center" style="width: 170px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                var badgePrioridade = item.Prioridade switch
+                                {
+                                    PrioridadeChamado.Baixa => "bg-success",
+                                    PrioridadeChamado.Media => "bg-warning text-dark",
+                                    PrioridadeChamado.Alta => "bg-danger",
+                                    _ => "bg-secondary"
+                                };
+
+                                var badgeStatus = item.Status switch
+                                {
+                                    StatusChamado.Aberto => "bg-primary",
+                                    StatusChamado.EmAtendimento => "bg-warning text-dark",
+                                    StatusChamado.Resolvido => "bg-success",
+                                    StatusChamado.Fechado => "bg-secondary",
+                                    _ => "bg-secondary"
+                                };
+
+                                <tr>
+                                    <td>@item.Titulo</td>
+                                    <td>@item.Departamento?.Nome</td>
+                                    <td>@item.Solicitante?.Nome</td>
+                                    <td>
+                                        <span class="badge @badgePrioridade">@item.Prioridade</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge @badgeStatus">@item.Status</span>
+                                    </td>
+                                    <td>@item.CriadoEm.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Details" asp-route-id="@item.Id"
+                                                   class="btn btn-sm btn-outline-secondary" title="Detalhes">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id"
+                                                   class="btn btn-sm btn-outline-primary" title="Editar">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id"
+                                                   class="btn btn-sm btn-outline-danger" title="Excluir">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <div class="text-muted">
+                                        <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+                                        <p class="mb-2">Nenhum chamado encontrado.</p>
+                                        <a asp-action="Create" class="btn btn-primary btn-sm">
+                                            <i class="bi bi-plus-circle me-1"></i> Cadastrar primeiro chamado
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function filtrarChamados() {
+            const filtro = document.getElementById("filtroChamados").value.toLowerCase();
+            const linhas = document.querySelectorAll("#tabelaChamados tbody tr");
+
+            linhas.forEach(linha => {
+                const texto = linha.innerText.toLowerCase();
+                linha.style.display = texto.includes(filtro) ? "" : "none";
+            });
+        }
+    </script>
+}

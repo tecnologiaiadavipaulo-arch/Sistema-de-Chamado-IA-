@@ -1,0 +1,101 @@
+﻿@model SistemaChamadoIA.Models.Entities.ConfiguracaoEmail
+
+@{
+    ViewData["Title"] = "Excluir Configuração de E-mail";
+}
+
+<div class="container-fluid">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h4 class="mb-1 text-danger">
+                    <i class="bi bi-trash3 me-2"></i>Excluir Configuração de E-mail
+                </h4>
+                <p class="text-muted mb-0">
+                    Confirme a exclusão da configuração de e-mail abaixo. Esta ação não poderá ser desfeita.
+                </p>
+            </div>
+            <div>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Voltar
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["Erro"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["Erro"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="alert alert-warning" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Tem certeza de que deseja excluir esta configuração de e-mail?
+            </div>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-3">E-mail</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+
+                <dt class="col-sm-3">Servidor IMAP</dt>
+                <dd class="col-sm-9">@Model.ServidorImap</dd>
+
+                <dt class="col-sm-3">Porta IMAP</dt>
+                <dd class="col-sm-9">@Model.PortaImap</dd>
+
+                <dt class="col-sm-3">SSL</dt>
+                <dd class="col-sm-9">
+                    @if (Model.UsaSsl)
+                    {
+                        <span class="badge bg-success">Sim</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Não</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Status</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Ativo)
+                    {
+                        <span class="badge bg-primary">Ativo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-light text-dark border">Inativo</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Criado em</dt>
+                <dd class="col-sm-9">@Model.CriadoEm.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">Atualizado em</dt>
+                <dd class="col-sm-9">
+                    @(Model.AtualizadoEm.HasValue
+                        ? Model.AtualizadoEm.Value.ToString("dd/MM/yyyy HH:mm")
+                        : "-")
+                </dd>
+            </dl>
+
+            <form asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.Id)
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle me-1"></i>Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash3 me-1"></i>Confirmar Exclusão
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

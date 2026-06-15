@@ -1,0 +1,105 @@
+﻿@model SistemaChamadoIA.Models.Entities.Chamado
+@using SistemaChamadoIA.Models.Enums
+
+@{
+    ViewData["Title"] = "Detalhes do Chamado";
+}
+
+<div class="container-fluid py-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-0 py-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-info bg-opacity-10 text-info rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="bi bi-eye fs-4"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Detalhes do Chamado</h4>
+                        <p class="text-muted mb-0">Visualize as informações completas do chamado selecionado</p>
+                    </div>
+                </div>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Voltar
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-12 col-lg-8">
+                    <label class="form-label fw-semibold">Título</label>
+                    <div class="form-control bg-light">@Model.Titulo</div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <label class="form-label fw-semibold">Departamento</label>
+                    <div class="form-control bg-light">@Model.Departamento?.Nome</div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Descrição</label>
+                    <div class="border rounded bg-light p-3">
+                        @Model.Descricao
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <label class="form-label fw-semibold">Solicitante</label>
+                    <div class="form-control bg-light">@Model.Solicitante?.Nome</div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <label class="form-label fw-semibold">Atendente</label>
+                    <div class="form-control bg-light">@(Model.Atendente?.Nome ?? "Não atribuído")</div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <label class="form-label fw-semibold">Status</label>
+                    <div class="form-control bg-light">@Model.Status</div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <label class="form-label fw-semibold">Prioridade</label>
+                    <div class="form-control bg-light">@Model.Prioridade</div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <label class="form-label fw-semibold">Origem</label>
+                    <div class="form-control bg-light">@Model.Origem</div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <label class="form-label fw-semibold">E-mail de origem</label>
+                    <div class="form-control bg-light">@(string.IsNullOrWhiteSpace(Model.EmailOrigem) ? "Não informado" : Model.EmailOrigem)</div>
+                </div>
+
+                <div class="col-12 col-lg-3">
+                    <label class="form-label fw-semibold">Criado em</label>
+                    <div class="form-control bg-light">@Model.CriadoEm.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+
+                <div class="col-12 col-lg-3">
+                    <label class="form-label fw-semibold">Atualizado em</label>
+                    <div class="form-control bg-light">@Model.AtualizadoEm.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+
+                <div class="col-12 col-lg-3">
+                    <label class="form-label fw-semibold">Resolvido em</label>
+                    <div class="form-control bg-light">
+                        @(Model.ResolvidoEm.HasValue ? Model.ResolvidoEm.Value.ToString("dd/MM/yyyy HH:mm") : "Não resolvido")
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil me-1"></i> Editar
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i> Excluir
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

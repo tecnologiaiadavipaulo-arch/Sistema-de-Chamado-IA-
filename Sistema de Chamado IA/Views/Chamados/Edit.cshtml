@@ -1,0 +1,124 @@
+﻿@model SistemaChamadoIA.Models.Entities.Chamado
+@using SistemaChamadoIA.Models.Enums
+
+@{
+    ViewData["Title"] = "Editar Chamado";
+}
+
+<div class="container-fluid py-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-0 py-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="bi bi-pencil-square fs-4"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Editar Chamado</h4>
+                        <p class="text-muted mb-0">Atualize as informações do chamado selecionado</p>
+                    </div>
+                </div>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Voltar
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-lg-8">
+                        <label asp-for="Titulo" class="form-label fw-semibold"></label>
+                        <input asp-for="Titulo" class="form-control" />
+                        <span asp-validation-for="Titulo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <label asp-for="DepartamentoId" class="form-label fw-semibold">Departamento</label>
+                        <select asp-for="DepartamentoId" class="form-select" asp-items="ViewBag.Departamentos">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span asp-validation-for="DepartamentoId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <label asp-for="SolicitanteId" class="form-label fw-semibold">Solicitante</label>
+                        <select asp-for="SolicitanteId" class="form-select" asp-items="ViewBag.Usuarios">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span asp-validation-for="SolicitanteId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <label asp-for="AtendenteId" class="form-label fw-semibold">Atendente</label>
+                        <select asp-for="AtendenteId" class="form-select" asp-items="ViewBag.Usuarios">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span asp-validation-for="AtendenteId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Descricao" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Descricao" class="form-control" rows="6"></textarea>
+                        <span asp-validation-for="Descricao" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <label asp-for="Status" class="form-label fw-semibold"></label>
+                        <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<StatusChamado>()">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <label asp-for="Prioridade" class="form-label fw-semibold"></label>
+                        <select asp-for="Prioridade" class="form-select" asp-items="Html.GetEnumSelectList<PrioridadeChamado>()">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span asp-validation-for="Prioridade" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <label class="form-label fw-semibold">Origem</label>
+                        <input class="form-control bg-light" value="@Model.Origem" readonly />
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <label class="form-label fw-semibold">Criado em</label>
+                        <input class="form-control bg-light" value="@Model.CriadoEm.ToString("dd/MM/yyyy HH:mm")" readonly />
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <label class="form-label fw-semibold">Atualizado em</label>
+                        <input class="form-control bg-light" value="@Model.AtualizadoEm.ToString("dd/MM/yyyy HH:mm")" readonly />
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <label class="form-label fw-semibold">Resolvido em</label>
+                        <input class="form-control bg-light" value="@(Model.ResolvidoEm.HasValue ? Model.ResolvidoEm.Value.ToString("dd/MM/yyyy HH:mm") : "Não resolvido")" readonly />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-check-lg me-1"></i> Salvar Alterações
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
